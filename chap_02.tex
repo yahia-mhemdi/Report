@@ -1,253 +1,4 @@
 
-\chapter{Analyse et spécification des besoins}
-% Une section
-
-% Exemple d'une section qui porte une référence à une bibliographie
-% NB: il faut bien suivre le syntaxe pour ne pas tomber dans le cas où il y a une référence dans la table des matières.
-
-\section*{Introduction}
-
-Dans ce chapitre, nous présentons une analyse des besoins fonctionnels et non fonctionnels de notre applications en précisant les différents acteurs de notre système, le diagramme de classe et la planification de travail. Nous allons ainsi présenté l'architecture et les maquettes utilisées.
-
-\section{Spécification des besoins}
-
-    \subsection{Spécification des besoins fonctionnels}
-        \subsubsection{Identification des acteurs}
-        Dans cette partie, nous allons commencer par définir  les différents acteurs qui contribuent dans notre application ainsi que la définition de leurs rôles.
-
-Dans l’application XHRM, les acteurs sont : Manager, Responsable RH, Employé, Consultant, Stagiaire. Il faut bien noter que chaque rôle possède les permissions du rôle précédent, par exemple le consultant peut faire tout ce qu'un stagiaire peut faire et il possède de plus les permissions d'un consultant et l'employé peut faire tout ce qui peut un consultant et un stagiaire et il a davantage de permissions.
-
-
-
-\begin{itemize}[label=\textbullet]
-
-\item \textbf{Stagiaire}
-C'est une personne saisonnière donc son rôle va lui permet d'avoir le moindre de permissions tels que marquer la présense et la gestion du profil...
-
-\item \textbf{Consultant :}
-C’est un  prestataire de services de conseil et ce n'est pas un élément permanent dans l'entreprise .Il a plus de permissions que le stagiaire mais son rôle reste restreint.
-
-\item \textbf{Employé}
-C'est une personne permanente dans l'entreprise ce qu'il permet d'avoir plus des permissions que les deux rôles précédents tels que  passer une demande de congé ou bien demande d'achat.
-
-\item \textbf{Responsable RH :}
-C’est qui conseille le personnel des entreprises et coordonne toutes les activités dans divers domaines des ressources humaines donc son rôle lui permet d'accèder aux informations des employés de leur entreprise ainsi qu'il peut répondre aux demandes de sortie et de congé.
-
-\item \textbf{Manager :}
-C’est le super admin le propriétaire de l'entreprise, le rôle le plus important.Il supervise et dirige l'entreprise son rôle lui donne l'accés à tous les modules de l'application il peut aussi gérer les rôles des autres utilisateurs.
-
-\end{itemize}
-
-        \subsubsection{Spécification des besoins fonctionnels par acteur}
-            
-
-\begin{itemize}[label=\textbullet]
-
-\item \textbf{Stagiaire :}
-                  
-                    \begin{itemize}
-                        \item Gérer son profil.
-                        \item Consulter son dashboard.
-                        \item Marquer l’heure d’entrée.
-                        \item Marquer l’heure de sortie.
-                        \item Consulter sa liste de pointage.
-                        \item Rechercher un utilisateur.
-                        \item Consulter son dashboard.
-                        \item Demander une autorisation de sortie.
-                        \item consulter l’équipe de son département.
-                     \end{itemize} 
-
-                    
-\item \textbf{Consultant :}
-                
-                    \begin{itemize}
-                        \item Consulter son compte rendu d'activité.
-                        \end{itemize}
-                         
-\item \textbf{Employé :}
-                 
-                    \begin{itemize}
-                        \item Demander un congé.
-                        \item Demander un achat.
-                     \end{itemize}
-                     
-\item \textbf{Responsable RH :}
-                   
-                    \begin{itemize}
-                        \item Gérer les comptes des employés.
-                        \item Consulter les absences et les présences.
-                        \item Gérer les congés.
-                        \item Gérer les autorisations de sortie.
-                        \item Consulter les équipe de tous les départements.
-                     \end{itemize}
-
-\item \textbf{Manager :}
-                    \begin{itemize}
-                        \item Gérer les rôles des utilisateurs.
-                        \item Gérer les demandes d’achat.
-                        \item Gérer les fournisseurs. 
-                        \item Gérer les dépenses périodiques.
-                        \item Gérer le compte de son entreprise.
-                    \end{itemize}          
-
-\end{itemize}
-        \newpage
-        \subsubsection{Diagramme de cas d’utilisation global}
-            \begin{figure}[H]
-            \centering
-            \includegraphics[width=1\columnwidth]{img/useCaseGlobal.png}
-            \caption{Diagramme cas d'utilisation global}
-            \label{fig:diagramme cas utilisation global}
-            \end{figure}
-        Notons qu'un utilisateur peut être un consultant, un stagiaire, un employé, un manager ou un responsable ressources humaines.
-
-    \subsection{Spécification des besoins non fonctionnels}
-La spécification des besoins ne se limite pas à l'identification des acteurs et à la définition des besoins fonctionnels. D'autres limites doivent être définies pour faciliter l'utilisation, afin de mieux comprendre la structure et la fonctionnalité et assurer une bonne expérience utilisateur. 
-
-Étant donné que notre application Web est destinée aux employés, ses interfaces doivent être ergonomiques pour faciliter la navigation sur le site et pour que l'utilisateur comprenne les caractéristiques et la structure.
-
-\begin{itemize}[label=\textbullet]
-\item \textbf{La navigation (l’expérience utilisateur) :}
-Notre application devrait fournir à l'utilisateur le confort de navigation (un bon système de navigation), permettant de minimiser l'efforts pour atteindre la partie qu'il cherche. Ce dernier doit s'éloigner en un seul clic et revenir facilement à la section précédente ou dans la position de départ grâce à un fil d’Ariane (SideBar).
-
-\item \textbf{L’accessibilité (responsivité) :}
-L'accès à l'application couvre un grand nombre de visiteurs avec différents matériels. Cette accessibilité est principalement liée à la taille et à la résolution de l'écran. Pour ce faire, vous devez vous assurer une expérience de lecture idéale pour l'utilisateur, quelle que soit la gamme d'appareil grâce à la responsive design.
-
-\item \textbf{L’interactivité :}
-L'échange entre l'application et l'utilisateur doit être simple et facile. 
-Le but principal de ce critère est de surmonter les obstacles afin de garantir une bonne étape de découverte jusqu'à la construction d'une relation entre l'employé et l'administrateur.
-
-\item \textbf{L’harmonie et la clarté :}
-Respecter la charte graphique dans notre application est essentiel pour l'harmonie, la cohérence graphique, la visibilité et la lisibilité des textes et du contenu de chaque page.
-
-\item \textbf{La rapidité :}
-Le système doit agir rapidement dans les différentes demandes envoyées par les utilisateurs.
-
-\item \textbf{La sécurité et l’intégrité :}
-\begin{itemize}[label=\textbullet,font=\normalsize]
-\item Le système garantit le contrôle d'accès. 
-\item Chaque utilisateur ne contribue qu'aux pages autorisées par son rôle.
-\end{itemize}
-\end{itemize}
-
-
-
-\section{Diagramme de classe} 
-
-Ci-dessous dans la figure \ref{fig:diagrammeclasseglobal}, nous représentons le diagramme de classe global de notre application. Nous détaillons ses classes dans chaque sprint.
-
-
-\begin{figure}[H]
-\centering
-\frame{\includegraphics[width=0.9\columnwidth]{GlobalClassDiagram}}
-\caption{Diagramme de classe global}
-\label{fig:diagrammeclasseglobal}
-\end{figure}
-
-
-\section{Planification de travail} 
- 
-    \subsection{Répartition des releases}
-    
-        \begin{longtable}{|m{2cm}|m{13cm}|}
-
-        
-                \hline 
-                    \textbf{Release ID} & \textbf{Nom du Sprint} \\
-                \hline
-                \endhead
-                 \endfoot
-                  \endlastfoot
-                \hline 
-                    1
-                    & 
-                  \begin{itemize}[label=\textbullet,font=\normalsize]
-                        \item Sprint 1:Gestion de l’entreprise.
-                        \item Sprint 2:Gestion des utilisateurs et authentification.
-                    \end{itemize}
-                    \\
-                \hline 
-                    2
-                    & 
-                    \begin{itemize}[label=\textbullet,font=\normalsize]
-                        \item sprint 3:Module gestion des Congés et des permissions des sorties
-                        \item Sprint 4:Module gestion de présence et Compte rendu d'activité 
-                        
-                    \end{itemize}
-                    \\
-                \hline 
-                    3
-                    & \begin{itemize}[label=\textbullet,font=\normalsize]
-                        \item Sprint 5: Module gestion d'achats et Dépenses.
-                        \item Sprint 6: Réalisation du Dashboad.
-                      \end{itemize}
-                    \\
-                \hline 
-            \captionsetup{justification=centering,margin=2cm}
-            \caption{Répartition des releases}
-            \label{tab:Répartition des releases}
-               
-            \end{longtable}
-
-
-    \subsection{Planification des sprints}
-    La figure \ref{fig:Planification des sprints} représente le diagramme de Gantt illustrant la répartition du travail tout au long de la période de stage.
-            
-        \begin{figure}[H]
-        \centering
-        \frame{\includegraphics[width=0.9\columnwidth]{img/gantt.png.png}}
-
-        % \frame{\includegraphics[width=1\columnwidth]{img/Gantt.png}}
-        \caption{Planification des sprints}
-        \label{fig:Planification des sprints}
-        \end{figure}
-
-    
-\section{Architecture de l’application} 
-    \subsection{Architecture logique}
-
-L’architecture logique de notre application est divisée en deux parties, une partie Back-end et une partie Front-end.
-
-La partie Front-end est basée sur le fameux Framework modulaire Angular. Chaque module est
-composé d’un composant contenant la logique de base de la page et un template qui traite de la vue de l'application.
-Un composant injecte la couche service, une couche d'abstraction qui permet de gérer le logique métier
-de l’application. Il assure la communication avec les services du backend, via les requêtes HTTP.
-Les données échangées entre la partie Front-end et la partie Back-end sont de type JSON.
-
-La partie Back-end est basé sur le Framework Spring boot. Son conteneur constitue le cœur de ce
-Framework. Il obtient ses instructions sur les objets à instancier, configurer et assembler en lisant les
-métadonnées de configuration fournies.
-
-La figure \ref{fig:archispring} représente l’architecture logique de Spring-Boot
-
-
-\begin{figure}[H]
-\centering
-\frame{\includegraphics[width=0.9\columnwidth]{archiLogS}}
-\caption{Architecture logique Back-End (Spring-Boot)}
-\label{fig:archispring}
-\end{figure}
-
-
-\subsubsection{Architecture logique d' Angular}
-Angular est un Framework pour créer la partie Front End des applications web en utilisant HTML et JavaScript ou TypeScript compilé en JavaScript.Une application Angular se compose de \cite{webArticle15}:
-
-\begin{itemize}
-        \item Un à plusieurs modules dont un est principal.
-        \item Chaque module peut inclure :
-            \begin{itemize}[label=\textbullet]
-            \item \textbf{Des composant web :}
-                             La partie visible de l'application Web (IHM)
-            \item \textbf{Des services pour la logique applicative :}
-                             Les composants peuvent utiliser les services via le principe de l’injection des dépendances.
-            \item \textbf{Les directives :}
-                             un composant peut utiliser des directives
-            \item \textbf{Les pipes :}
-                             utilisés pour formater l’affichage des données dans els composants.
-            \end{itemize}
-                        
-\end{itemize} 
-
 
 
 
@@ -369,79 +120,191 @@ Le Schéma de navigation est une technique visuelle qui nous aiderons à compren
 \centering
 \frame{\includegraphics[width=0.9\columnwidth]{img/SchNav_Global.jpg}}
 \caption{Schéma de navigation de l'application}
-\label{fig:SchNavGlobal}
+\chapter{Analyse et spécification des besoins}
+
+\section*{Introduction}
+
+Dans ce chapitre, nous présentons l'analyse des besoins fonctionnels et non-fonctionnels de l'application LMS. Nous identifions les acteurs, détaillons les principales exigences, présentons le diagramme de classes global, la planification des releases et l'architecture technique retenue.
+
+\section{Spécification des besoins}
+
+    \subsection{Spécification des besoins fonctionnels}
+        \subsubsection{Identification des acteurs}
+        Les acteurs principaux du système LMS sont :
+
+        \begin{itemize}[label=\\textbullet]
+            \item \\textbf{Étudiant (Student)} : s'inscrit aux cours, suit les leçons, interagit via Q/A, laisse des avis, et suit son avancement.
+            \item \\textbf{Instructeur / Enseignant (Instructor)} : crée et gère des cours, publie le curriculum et les ressources, consulte ses ventes et ses statistiques.
+            \item \\textbf{Administrateur (Admin)} : gère les catégories, modère le contenu, gère les utilisateurs et supervise les opérations (paiements, rapports).
+            \item \\textbf{Visiteur (Guest)} : consulte la vitrine, parcourt les listes de cours et peut s'inscrire.
+        \end{itemize}
+
+        \subsubsection{Spécification des besoins fonctionnels par acteur}
+
+        \begin{itemize}[label=\\textbullet]
+            \item \\textbf{Visiteur :}
+                \begin{itemize}
+                    \item Consulter la liste des cours et les catégories.
+                    \item Voir la page détaillée d'un cours (description, instructeur, prix, programme).
+                    \item S'enregistrer pour obtenir un compte étudiant.
+                \end{itemize}
+
+            \item \\textbf{Étudiant :}
+                \begin{itemize}
+                    \item Se connecter et gérer son profil.
+                    \item Acheter un cours via le panier et suivre le processus de paiement.
+                    \item Suivre les leçons et marquer les éléments comme complétés.
+                    \item Poser des questions (Q/A), consulter les réponses et laisser des avis/notes.
+                    \item Télécharger des ressources et consulter les certificats d'achèvement.
+                \end{itemize}
+
+            \item \\textbf{Instructeur :}
+                \begin{itemize}
+                    \item Créer, modifier et publier des cours (titre, description, image, price, curriculum).
+                    \item Ajouter des variantes (modules) et des leçons (vidéos, documents).
+                    \item Consulter ses ventes, commandes et statistiques (revenus, étudiants inscrits).
+                    \item Gérer les Q/A et répondre aux questions des étudiants.
+                \end{itemize}
+
+            \item \\textbf{Administrateur :}
+                \begin{itemize}
+                    \item Gérer les utilisateurs (instructeurs, étudiants), les catégories et les coupons.
+                    \item Modérer le contenu et gérer les commandes (paiements, remboursements éventuels).
+                    \item Accéder à un tableau de bord global et aux rapports d'activité.
+                \end{itemize}
+        \end{itemize}
+
+    \subsection{Spécification des besoins non fonctionnels}
+
+        \begin{itemize}[label=\\textbullet]
+            \item \\textbf{Sécurité :} authentification via JWT, contrôle d'accès par rôle, bonnes pratiques pour le stockage des médias et des secrets.
+            \item \\textbf{Performance :} réactivité côté client (SPA), mise en cache possible des endpoints publics.
+            \item \\textbf{Scalabilité :} séparation front/back, possibilité de remplacer SQLite par PostgreSQL en production et d'utiliser un stockage d'objets pour médias.
+            \item \\textbf{Portabilité et maintenance :} code organisé en modules Django (apps) et composants React réutilisables.
+            \item \\textbf{Accessibilité et responsive :} interface utilisable sur desktop et mobile (Bootstrap utilisé côté front-end).
+        \end{itemize}
+
+\section{Diagramme de classe}
+
+Ci-dessous (figure) le diagramme de classes global du système (localement l'illustration sera ajoutée dans le dépôt d'images). Les classes principales correspondent aux entités : User (Student/Instructor), Course, Variant/Module, VariantItem/Lesson, Cart, Order, Review, Certificate.
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\\columnwidth]{}}
+\caption{Diagramme de classe global}
+\label{fig:diagrammeclasseglobal}
 \end{figure}
-        
-    \subsubsection{Schéma de navigation par acteur}
-    Les figures suivantes représentent les schémas de navigation par acteurs selon la spécification des besoins qu'on l'a réalisé au début de ce chapitre.
-        \begin{itemize}[label=\textbullet]
 
-            \item \textbf{Stagiaire : }
-    
-                 La figure \textbf{\ref{fig:schema de navigationSt}} représente le schéma de navigation du Stagiaire.
-                
-                \begin{figure}[H]
-                \centering
-                \frame{\includegraphics[width=0.9\columnwidth]{img/SchNav_Stagiaire.jpg}}
-                \caption{Schéma de navigation d’un stagiaire}
-                \label{fig:schema de navigationSt}
-                \end{figure}
+\section{Planification de travail}
 
-            \item \textbf{Consultant : }
-            
-                La figure \textbf{\ref{fig:schema de navigationCons}} représente le schéma de navigation du consultant.
-            
-                \begin{figure}[H]
-                \centering
-                \frame{\includegraphics[width=0.9\columnwidth]{img/SchNav_Consultant.jpg}}
-                \caption{Schéma de navigation d'un consultant}
-                \label{fig:schema de navigationCons}
-                \end{figure}
+    \subsection{Répartition des releases}
 
-            \item \textbf{Employé : }
-                
-                La figure \textbf{\ref{fig:schema de navigationEmp}} représente le schéma de navigation de l'employé.
-            
-                \begin{figure}[H]
-                \centering
-                \frame{\includegraphics[width=0.9\columnwidth]{img/SchNav_Employe.jpg}}
-                \caption{Schéma de navigation d’un employé}
-                \label{fig:schema de navigationEmp}
-                \end{figure}
-            
-            \item \textbf{responsable RH :}
+        \begin{longtable}{|m{2cm}|m{13cm}|}
+                \hline 
+                    	extbf{Release ID} & \textbf{Nom du Sprint} \\
+                \hline
+                \endhead
+                 \endfoot
+                  \endlastfoot
+                \hline 
+                    1
+                    & 
+                  \begin{itemize}[label=\\textbullet,font=\\normalsize]
+                        \item Sprint 1 : Initialisation du projet et authentification.
+                        \item Sprint 2 : Gestion des comptes utilisateurs et profils.
+                    \end{itemize}
+                    \\
+                \hline 
+                    2
+                    & 
+                    \begin{itemize}[label=\\textbullet,font=\\normalsize]
+                        \item Sprint 3 : Gestion des cours (CRUD) et catégories.
+                        \item Sprint 4 : Curriculum, leçons et interactions (Q/A, notes).
+                    \end{itemize}
+                    \\
+                \hline 
+                    3
+                    & \begin{itemize}[label=\\textbullet,font=\\normalsize]
+                        \item Sprint 5 : Panier, commandes et intégration paiement (Stripe/PayPal).
+                        \item Sprint 6 : Dashboard, statistiques et mises au point finales.
+                      \end{itemize}
+                    \\
+                \hline 
+            \captionsetup{justification=centering,margin=2cm}
+            \caption{Répartition des releases}
+            \label{tab:Répartition des releases}
+            \end{longtable}
 
-                La figure \textbf{\ref{fig:schema de navigationRh}} représente le schéma de navigation du responsable Rh.
-                
-                \begin{figure}[H]
-                \centering
-                \frame{\includegraphics[width=0.9\columnwidth]{img/SchNav_RH.jpg}}
-                \caption{Schéma de navigation d’un responsable RH}
-                \label{fig:schema de navigationRh}
-                \end{figure}
-                
-            \item \textbf{Manager :}
-            
-                La figure \textbf{\ref{fig:schema de navigationMan}} représente le schéma de navigation du manager.
-            
-                \begin{figure}[H]
-                \centering
-                \frame{\includegraphics[width=0.9\columnwidth]{img/ShcNav_Manager.jpg}}
-                \caption{Schéma de navigation d’un manager}
-                \label{fig:schema de navigationMan}
-                \end{figure}
- 
-                            
-            \end{itemize}
+    \subsection{Planification des sprints}
 
-\section{Difficultés rencontrées} 
+        \begin{figure}[H]
+        \centering
+        \frame{\includegraphics[width=0.9\\columnwidth]{}}
+        \caption{Planification des sprints (gantt) }
+        \label{fig:Planification des sprints}
+        \end{figure}
 
-La principales difficulté rencontrée c'est que nous avons préparé la partie Front-end à partir du zéro en se basant sur les maquettes fournies par l'équipe de design de Xtendplex.
-En effet la réalisation de chaque sprint se divise en trois parties partie Back-end, intégration de la maquette en HTML et CSS et la partie Front-end ce qui engendre une perte de temps considérable
+\section{Architecture de l’application}
+    \subsection{Architecture logique}
 
+L'architecture est composée de trois blocs principaux :
 
+\begin{itemize}[label=\\textbullet]
+    \item \textbf{Front-end (React + Vite)} : application SPA qui gère les vues et l'expérience utilisateur, communique avec l'API via \texttt{axios} et gère l'état client avec \texttt{zustand}. Des bibliothèques utilisées : Bootstrap, CKEditor, chart.js, etc.
+    \item \textbf{API Back-end (Django REST Framework)} : services REST pour l'authentification (Simple JWT), la gestion des cours, le panier, les commandes, les paiements et les notifications.
+    \item \textbf{Stockage des médias et données} : fichiers médias (images, vidéos) et base de données relationnelle (SQLite en développement).
+\end{itemize}
 
-\section{Environnement de travail} 
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\\columnwidth]{}}
+\caption{Architecture logique (front / api / stockage)}
+\label{fig:archisystem}
+\end{figure}
+
+    \subsection{Architecture physique}
+
+Le déploiement cible comprend un service API (Django) derrière un reverse-proxy, un stockage pour les fichiers médias (local ou S3), et un hébergement pour les fichiers statiques frontend (CDN ou serveur statique). Les environnements sont séparés (dev/staging/prod) et les variables sensibles sont fournies par des variables d'environnement.
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.9\\columnwidth]{}}
+\caption{Architecture physique simplifiée}
+\label{fig:archiPhy}
+\end{figure}
+
+\section{Patrons et choix d'architecture}
+
+Le projet applique des choix de conception simples et maintenables :
+
+\begin{itemize}[label=\\textbullet]
+    \item Utilisation de l'ORM Django pour encapsuler l'accès aux données (séparation modèle / logique métier).
+    \item Endpoints REST clairs et versionnés (ex. `/api/v1/`) pour faciliter l'évolution.
+    \item Gestion des états (par ex. statut d'une commande) par des champs explicites dans les modèles.
+    \item Architecture modulaire (apps Django, composants React) pour faciliter la réutilisation et les tests.
+\end{itemize}
+
+\section{Maquette et navigation}
+
+Les maquettes (interfaces) existent côté projet et seront ajoutées au dossier `img/` ; ici nous conservons les environnements `figure` pour insérer les captures ultérieurement.
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.7\\columnwidth]{}}
+\caption{Interface de connexion}
+\label{fig:login}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=0.7\\columnwidth]{}}
+\caption{Interface Dashboard}
+\label{fig:dashboard}
+\end{figure}
+
+\section*{Conclusion}
+La spécification des besoins fournit une base claire pour la conception et la mise en œuvre. Les releases et sprints définis ci-dessus ont servi de fil conducteur pour le développement implémenté dans les dépôts front-end et back-end.
+
 
 
 \subsection{Outils de gestion de projet}
